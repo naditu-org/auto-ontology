@@ -1,0 +1,54 @@
+{
+  "name": "auto-ontology",
+  "version": "0.2.0",
+  "description": "Zero-dependency CLI & library to infer Operational Ontologies (ObjectTypes, multi-role LinkTypes, governed ActionTypes), MCP tool definitions, Mermaid graphs, and AI agent-readiness lint audits from SQL DDL, Prisma, and OpenAPI schemas.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "bin": {
+    "auto-ontology": "bin/auto-ontology.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "examples/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test ./test/*.test.mjs",
+    "demo": "node ./bin/auto-ontology.mjs demo"
+  },
+  "keywords": [
+    "auto-ontology",
+    "ontology",
+    "operational-ontology",
+    "enterprise-ontology",
+    "mcp",
+    "model-context-protocol",
+    "sql-to-mcp",
+    "prisma-to-mcp",
+    "ai-agents",
+    "agent-readiness",
+    "erp",
+    "sql-schema",
+    "knowledge-graph",
+    "semantic-layer",
+    "action-types"
+  ],
+  "author": "Naditu <dev@naditu.com> (https://naditu.com)",
+  "license": "MIT",
+  "homepage": "https://naditu.com/ontology",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/naditu-org/auto-ontology.git"
+  },
+  "bugs": {
+    "url": "https://github.com/naditu-org/auto-ontology/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

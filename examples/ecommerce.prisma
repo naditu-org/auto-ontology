@@ -1,0 +1,42 @@
+// Try: npx auto-ontology mcp ./examples/ecommerce.prisma --out ./mcp-tools.json
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum InvoiceStatus {
+  DRAFT
+  ISSUED
+  PAID
+  VOID
+}
+
+/// Customer and vendor legal entity
+model Account {
+  id           BigInt   @id @default(autoincrement())
+  code         String   @unique
+  legalName    String   @map("legal_name")
+  taxId        String   @map("tax_id")
+  billingEmail String?  @map("billing_email")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("accounts")
+}
+
+/// Commercial invoice with separate billing and delivery accounts
+model Invoice {
+  id            BigInt        @id @default(autoincrement())
+  invoiceNumber String        @unique @map("invoice_number")
+  status        InvoiceStatus @default(DRAFT)
+  currency      String        @default("USD")
+  totalAmount   Decimal       @map("total_amount")
+  billToId      BigInt        @map("bill_to_id")
+  shipToId      BigInt        @map("ship_to_id")
+  billTo        Account       @relation("InvoiceBillTo", fields: [billToId], references: [id])
+  shipTo        Account       @relation("InvoiceShipTo", fields: [shipToId], references: [id])
+  createdAt     DateTime      @default(now()) @map("created_at")
+  updatedAt     DateTime      @updatedAt @map("updated_at")
+
+  @@map("invoices")
+}

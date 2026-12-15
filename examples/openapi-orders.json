@@ -1,0 +1,34 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ERP Order API",
+    "version": "1.0.0"
+  },
+  "components": {
+    "schemas": {
+      "Account": {
+        "type": "object",
+        "description": "Enterprise customer or vendor account",
+        "required": ["id", "code", "legalName"],
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "code": { "type": "string" },
+          "legalName": { "type": "string" },
+          "iban": { "type": "string", "description": "Settlement bank IBAN" }
+        }
+      },
+      "PurchaseOrder": {
+        "type": "object",
+        "description": "Inbound procurement order awaiting approval",
+        "required": ["id", "poNumber", "status", "vendor", "deliverTo"],
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "poNumber": { "type": "string" },
+          "status": { "type": "string", "enum": ["DRAFT", "SUBMITTED", "APPROVED", "RECEIVED"] },
+          "vendor": { "$ref": "#/components/schemas/Account" },
+          "deliverTo": { "$ref": "#/components/schemas/Account" }
+        }
+      }
+    }
+  }
+}
