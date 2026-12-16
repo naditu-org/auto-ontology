@@ -10,6 +10,8 @@ Zero-dependency, 100% local CLI and Node.js library that turns **SQL DDL** (Post
 
 Built and open-sourced by **[Naditu](https://naditu.com/ontology)** (with open reference specs on [ontoloji.org](https://ontoloji.org)).
 
+![auto-ontology v0.2.0 architecture overview: SQL, Prisma and OpenAPI to Operational Ontology, MCP tools and CI agent-readiness audits](https://raw.githubusercontent.com/naditu-org/auto-ontology/main/docs/auto-ontology-v0-2-0-plate.png)
+
 ---
 
 ## Try It in 3 Seconds (No Schema File Needed)
