@@ -141,6 +141,22 @@ When your team is ready to run this ontology **live against production ERPs and 
 
 ---
 
+## Enterprise Architecture & Standards References
+
+For engineers moving from static schema inference into governed MCP tool design, write-gated ERP execution, and multi-client protocol compatibility:
+
+| Reference | Scope | Engineering Focus |
+| :--- | :--- | :--- |
+| [Enterprise MCP Client & Protocol Support Matrix](https://naditu.com/blog/enterprise-mcp-client-support-matrix-streamable-http-cimd-tasks-skills) | Naditu Engineering | Side-by-side compatibility across MCP hosts for Streamable HTTP, CIMD auth, async tasks, and skills |
+| [Operational Ontology: Action Types, Links & Interfaces](https://naditu.com/blog/palantir-ontology-action-types-links-and-interfaces-for-erp) | Naditu Engineering | Designing typed `ObjectTypes`, multi-role `LinkTypes`, `Interfaces`, and transactional `ActionTypes` on ERP data |
+| [20+ Governed ERP & Database Connectors](https://naditu.com/connectors) | Naditu Platform | Native integration patterns for SAP, Logo Tiger, Netsis, Nebim V3, Odoo, Oracle NetSuite, Dynamics 365, and SQL stores |
+| [Vendor-Neutral Enterprise Ontology Reference](https://ontoloji.org/en/what-is-ontology) | Ontoloji.org (CC BY 4.0) | Core semantics of operational ontologies vs. raw SQL tables, BI semantic layers, and graph stores |
+| [Agent Harness vs. Ontology: MCP Write-Gate Blueprint](https://ontoloji.org/en/guides/agent-harness-vs-ontology-architecture) | Ontoloji.org (CC BY 4.0) | Separating agent loop orchestration from deterministic schema contracts, ETag concurrency, and approval write-gates |
+| [MCP Client Capabilities & Protocol Reference](https://ontoloji.org/en/glossary/mcp-client-capabilities-matrix) | Ontoloji.org (CC BY 4.0) | Formal glossary specification for MCP client transport, capability negotiation, and tool-annotation invariants |
+| [Live Open Ontology MCP Endpoint (`https://ontoloji.org/mcp`)](https://ontoloji.org/mcp) | Ontoloji.org MCP | Zero-install Streamable HTTP MCP server exposing the bilingual ontology glossary and architecture guides to coding agents |
+
+---
+
 ## Examples
 
 Ready-to-run sample schemas are bundled in [`./examples`](./examples):
